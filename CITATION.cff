@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this code or results, please cite the associated paper."
+title: "Matched-Twin Adversarial Audit of a Quantum-Classical Skin Lesion Classifier"
+type: software
+authors:
+  - family-names: Aravinda
+    given-names: C. V.
+  - family-names: Raja
+    given-names: Kiran
+  - family-names: K. R.
+    given-names: Udaya Kumar Reddy
+  - family-names: B. C.
+    given-names: Arjun
+  - family-names: Bhatnagar
+    given-names: Roheet
+license: MIT
+date-released: 2026-11-21

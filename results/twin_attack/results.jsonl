@@ -1,0 +1,35 @@
+{"job": "blank_s101", "seed": 101, "clean_auroc": 0.7894059866127862, "images_blanked_auroc": 0.7501306228803108}
+{"job": "twin_s101_bce_2", "seed": 101, "eps_255": 2, "attack": "bce", "clean_auroc": 0.7894059866127862, "adv_auroc": 0.7087012919694113, "flip_rate": 0.055, "top1_clean": 0.605, "top1_adv": 0.575}
+{"job": "twin_s101_margin_2", "seed": 101, "eps_255": 2, "attack": "margin", "clean_auroc": 0.7894059866127862, "adv_auroc": 0.7535474487331638, "flip_rate": 0.05, "top1_clean": 0.605, "top1_adv": 0.56}
+{"job": "twin_s101_bce_4", "seed": 101, "eps_255": 4, "attack": "bce", "clean_auroc": 0.7894059866127862, "adv_auroc": 0.6297761053266867, "flip_rate": 0.11, "top1_clean": 0.605, "top1_adv": 0.545}
+{"job": "twin_s101_margin_4", "seed": 101, "eps_255": 4, "attack": "margin", "clean_auroc": 0.7894059866127862, "adv_auroc": 0.6857998214862614, "flip_rate": 0.1, "top1_clean": 0.605, "top1_adv": 0.515}
+{"job": "twin_s101_bce_8", "seed": 101, "eps_255": 8, "attack": "bce", "clean_auroc": 0.7894059866127862, "adv_auroc": 0.5355854323184297, "flip_rate": 0.19, "top1_clean": 0.605, "top1_adv": 0.5}
+{"job": "twin_s101_margin_8", "seed": 101, "eps_255": 8, "attack": "margin", "clean_auroc": 0.7894059866127862, "adv_auroc": 0.6074026729485295, "flip_rate": 0.175, "top1_clean": 0.605, "top1_adv": 0.455}
+{"job": "blank_s102", "seed": 102, "clean_auroc": 0.8007020291493084, "images_blanked_auroc": 0.734644668372876}
+{"job": "twin_s102_bce_2", "seed": 102, "eps_255": 2, "attack": "bce", "clean_auroc": 0.8007020291493084, "adv_auroc": 0.7489707369935371, "flip_rate": 0.05, "top1_clean": 0.59, "top1_adv": 0.575}
+{"job": "twin_s102_margin_2", "seed": 102, "eps_255": 2, "attack": "margin", "clean_auroc": 0.8007020291493084, "adv_auroc": 0.7538440018265156, "flip_rate": 0.025, "top1_clean": 0.59, "top1_adv": 0.57}
+{"job": "twin_s102_bce_4", "seed": 102, "eps_255": 4, "attack": "bce", "clean_auroc": 0.8007020291493084, "adv_auroc": 0.6816761832574377, "flip_rate": 0.08, "top1_clean": 0.59, "top1_adv": 0.57}
+{"job": "twin_s102_margin_4", "seed": 102, "eps_255": 4, "attack": "margin", "clean_auroc": 0.8007020291493084, "adv_auroc": 0.7059103468950855, "flip_rate": 0.06, "top1_clean": 0.59, "top1_adv": 0.535}
+{"job": "twin_s102_bce_8", "seed": 102, "eps_255": 8, "attack": "bce", "clean_auroc": 0.8007020291493084, "adv_auroc": 0.5820989607898355, "flip_rate": 0.15, "top1_clean": 0.59, "top1_adv": 0.525}
+{"job": "twin_s102_margin_8", "seed": 102, "eps_255": 8, "attack": "margin", "clean_auroc": 0.8007020291493084, "adv_auroc": 0.6126472394291134, "flip_rate": 0.13, "top1_clean": 0.59, "top1_adv": 0.485}
+{"job": "blank_s103", "seed": 103, "clean_auroc": 0.7935107158555329, "images_blanked_auroc": 0.7489454846453513}
+{"job": "twin_s103_bce_2", "seed": 103, "eps_255": 2, "attack": "bce", "clean_auroc": 0.7935107158555329, "adv_auroc": 0.7353559108036279, "flip_rate": 0.04, "top1_clean": 0.61, "top1_adv": 0.575}
+{"job": "twin_s103_margin_2", "seed": 103, "eps_255": 2, "attack": "margin", "clean_auroc": 0.7935107158555329, "adv_auroc": 0.7501432639372703, "flip_rate": 0.055, "top1_clean": 0.61, "top1_adv": 0.56}
+{"job": "twin_s103_bce_4", "seed": 103, "eps_255": 4, "attack": "bce", "clean_auroc": 0.7935107158555329, "adv_auroc": 0.676865725914874, "flip_rate": 0.06, "top1_clean": 0.61, "top1_adv": 0.56}
+{"job": "twin_s103_margin_4", "seed": 103, "eps_255": 4, "attack": "margin", "clean_auroc": 0.7935107158555329, "adv_auroc": 0.6953487300668968, "flip_rate": 0.065, "top1_clean": 0.61, "top1_adv": 0.55}
+{"job": "twin_s103_bce_8", "seed": 103, "eps_255": 8, "attack": "bce", "clean_auroc": 0.7935107158555329, "adv_auroc": 0.5952089289595843, "flip_rate": 0.085, "top1_clean": 0.61, "top1_adv": 0.545}
+{"job": "twin_s103_margin_8", "seed": 103, "eps_255": 8, "attack": "margin", "clean_auroc": 0.7935107158555329, "adv_auroc": 0.6231573580373482, "flip_rate": 0.11, "top1_clean": 0.61, "top1_adv": 0.515}
+{"job": "blank_s104", "seed": 104, "clean_auroc": 0.8248232787381702, "images_blanked_auroc": 0.7829623368838803}
+{"job": "twin_s104_bce_2", "seed": 104, "eps_255": 2, "attack": "bce", "clean_auroc": 0.8248232787381702, "adv_auroc": 0.7380685917770946, "flip_rate": 0.05, "top1_clean": 0.625, "top1_adv": 0.59}
+{"job": "twin_s104_margin_2", "seed": 104, "eps_255": 2, "attack": "margin", "clean_auroc": 0.8248232787381702, "adv_auroc": 0.7306136566293201, "flip_rate": 0.05, "top1_clean": 0.625, "top1_adv": 0.575}
+{"job": "twin_s104_bce_4", "seed": 104, "eps_255": 4, "attack": "bce", "clean_auroc": 0.8248232787381702, "adv_auroc": 0.6488456491496529, "flip_rate": 0.115, "top1_clean": 0.625, "top1_adv": 0.57}
+{"job": "twin_s104_margin_4", "seed": 104, "eps_255": 4, "attack": "margin", "clean_auroc": 0.8248232787381702, "adv_auroc": 0.6609313145313696, "flip_rate": 0.12, "top1_clean": 0.625, "top1_adv": 0.52}
+{"job": "twin_s104_bce_8", "seed": 104, "eps_255": 8, "attack": "bce", "clean_auroc": 0.8248232787381702, "adv_auroc": 0.5888842308148873, "flip_rate": 0.17, "top1_clean": 0.625, "top1_adv": 0.53}
+{"job": "twin_s104_margin_8", "seed": 104, "eps_255": 8, "attack": "margin", "clean_auroc": 0.8248232787381702, "adv_auroc": 0.6041175293865523, "flip_rate": 0.195, "top1_clean": 0.625, "top1_adv": 0.46}
+{"job": "blank_s105", "seed": 105, "clean_auroc": 0.7851699414412727, "images_blanked_auroc": 0.7154793911631514}
+{"job": "twin_s105_bce_2", "seed": 105, "eps_255": 2, "attack": "bce", "clean_auroc": 0.7851699414412727, "adv_auroc": 0.7226808678451158, "flip_rate": 0.045, "top1_clean": 0.58, "top1_adv": 0.55}
+{"job": "twin_s105_margin_2", "seed": 105, "eps_255": 2, "attack": "margin", "clean_auroc": 0.7851699414412727, "adv_auroc": 0.7405129299941184, "flip_rate": 0.045, "top1_clean": 0.58, "top1_adv": 0.54}
+{"job": "twin_s105_bce_4", "seed": 105, "eps_255": 4, "attack": "bce", "clean_auroc": 0.7851699414412727, "adv_auroc": 0.6450298501378859, "flip_rate": 0.07, "top1_clean": 0.58, "top1_adv": 0.545}
+{"job": "twin_s105_margin_4", "seed": 105, "eps_255": 4, "attack": "margin", "clean_auroc": 0.7851699414412727, "adv_auroc": 0.6607966414084928, "flip_rate": 0.07, "top1_clean": 0.58, "top1_adv": 0.52}
+{"job": "twin_s105_bce_8", "seed": 105, "eps_255": 8, "attack": "bce", "clean_auroc": 0.7851699414412727, "adv_auroc": 0.5574244760547434, "flip_rate": 0.195, "top1_clean": 0.58, "top1_adv": 0.46}
+{"job": "twin_s105_margin_8", "seed": 105, "eps_255": 8, "attack": "margin", "clean_auroc": 0.7851699414412727, "adv_auroc": 0.5753969896579048, "flip_rate": 0.17, "top1_clean": 0.58, "top1_adv": 0.43}
