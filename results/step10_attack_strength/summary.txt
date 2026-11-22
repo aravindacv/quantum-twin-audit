@@ -1,0 +1,12 @@
+Step 10 output (Kaggle, CPU, 179.4 min). eps = 8/255, worst of BCE/margin. Raw npz: Kaggle dataset cvaravinda/step10-results.
+
+A) STRONGER PGD (30 steps x 2 restarts) vs the 20-step attack, same lesions (first 200 of E500)
+five twins, 20-step attack: drops [0.2485, 0.2311, 0.1968, 0.2625, 0.2086] | mean 0.2295 SD 0.0272
+qnew201: clean 0.8014 | drop 20-step 0.1139 -> strong 0.1151 (change +0.0012)
+qnew202: clean 0.7896 | drop 20-step 0.1670 -> strong 0.1678 (change +0.0009)
+(eps 16/255 run not performed)
+
+B) MOMENTUM PGD, 50 steps, first 100 lesions
+twin103: drop 20-step 0.1912 -> momentum-50 0.1869
+qnew201: drop 20-step 0.1035 -> momentum-50 0.1039
+qnew202: drop 20-step 0.1483 -> momentum-50 0.1493

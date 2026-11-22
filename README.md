@@ -15,14 +15,29 @@ experiments.
 
 Headline results (macro-AUROC drop under PGD, worse of BCE and margin losses, eps = 8/255):
 
-| Evaluation set | Quantum (1 checkpoint) | Twins (5 seeds, mean +/- SD) | Difference [95% CI] |
+| Evaluation set | Quantum (original checkpoint) | Twins (5 seeds, mean +/- SD) | Difference [95% CI] |
 |---|---|---|---|
 | E200 (first 200 validation lesions) | 0.058 | 0.227 +/- 0.021 | -0.169 [-0.186, -0.114] |
 | E500 (stratified, 500 lesions) | 0.061 | 0.212 +/- 0.028 | -0.151 [-0.180, -0.126] |
 
+Two further quantum seeds (201, 202) trained afterwards with the twin recipe, E500, eps = 8/255:
+
+| Model | Drop | Difference vs twin mean [95% CI] | Rule |
+|---|---|---|---|
+| Quantum (original) | 0.0609 | -0.1513 [-0.1801, -0.1263] | met |
+| Quantum 201 | 0.1248 | -0.0875 [-0.1091, -0.0670] | met |
+| Quantum 202 | 0.1533 | -0.0590 [-0.0788, -0.0393] | met (threshold 0.1557) |
+
+Mean quantum drop 0.1130 vs 0.2122 (difference -0.0992 [-0.1203, -0.0797]); every quantum drop is below every
+twin drop (exact permutation test over the 8 models, p = 1/56 = 0.018). The advantage is real but
+**seed-dependent** (28-71% smaller than the twin mean). Stronger PGD (30 steps x 2 restarts, 200 lesions) and a
+momentum attack (50 steps, 100 lesions) change the drops of seeds 201 and 202 by less than 0.002
+(`results/step10_attack_strength/summary.txt`).
+
 Important caveats (see the paper): all models draw most of their clean AUROC from the MONET metadata
-(about 0.77 of 0.80 with images blanked); the metadata channel is not attacked; the quantum side is a single
-trained checkpoint unless the extra-seed results (script 07) are added; the circuit is simulated classically.
+(about 0.77 of 0.80 with images blanked); the metadata channel is not attacked; only three quantum seeds were
+trained; the circuit weights move little in training, so it may act close to a fixed random layer; the circuit is
+simulated classically.
 
 ## Layout
 
@@ -34,7 +49,10 @@ scripts/                       one self-contained Kaggle cell per step, run in t
   04_diagnostics_gradient_masking.py information-removal tests, stronger attack, eps=16, transfer attack
   05_larger_stratified_set.py        500-lesion stratified set, quantum vs twins, eps=8
   06_example_figures_runtimes.py     4 example lesions (Fig. 4-6) and measured run times
-  07_train_extra_quantum_seeds.py    extra quantum seeds with the twin recipe (optional)
+  07_train_extra_quantum_seeds.py    two extra quantum seeds (201, 202) with the twin recipe; uses an exact PyTorch
+                                     state-vector simulator (checked against PennyLane to 8e-8)
+  08_attack_extra_quantum_seeds.py   attacks the new seeds on E500 and re-tests against the twins (H2, permutation test)
+  09_attack_strength_checks.py       stronger PGD and momentum-attack checks for the new seeds (CPU, about 3 h)
 results/                       result files produced by the scripts (see results/README.md)
 ```
 
