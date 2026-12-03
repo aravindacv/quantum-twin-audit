@@ -1,5 +1,5 @@
 {
- "description": "Paper 2 v1.1 additions: end-to-end sensitivity (Cell 3b), gain-matched classical twin (Step 11), its attack on E500 (Step 12), real-lesion figure (Step 13). Values copied from the Kaggle printouts.",
+ "description": "Paper 2 v1.2 additions: end-to-end sensitivity (Cell 3b), gain-matched classical twin (Step 11), its attack on E500 (Step 12), real-lesion figure (Step 13). Values copied from the Kaggle printouts.",
  "attack_protocol": {
   "set": "E500 (500 validation lesions)",
   "eps": "8/255",

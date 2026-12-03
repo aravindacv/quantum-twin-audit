@@ -13,12 +13,12 @@ dermoscopic images + 7 MONET concept scores) whose 10-qubit circuit is compared 
 share everything else (encoders, bottleneck, ACRM, loss, optimiser, schedule, data split):
 
 - a **plain classical twin**: 10->7->10 tanh core, 157 parameters vs 150 circuit weights;
-- a **gain-matched classical twin** (added in v1.1): the same tanh core multiplied by a fixed gain g = 0.1065,
+- a **gain-matched classical twin** (added in v1.2): the same tanh core multiplied by a fixed gain g = 0.1065,
   chosen so that its output spread on real lesions approaches the circuit's.
 
 All models are attacked with one white-box PGD protocol (E500, eps = 8/255, worse of BCE and margin losses).
 
-## Main result (v1.1)
+## Main result (v1.2)
 
 | Family | Models | Mean AUROC drop, all classes | Mean drop, six well-populated classes | Clean AUROC (E500) |
 |---|---|---|---|---|
@@ -37,9 +37,9 @@ bottleneck, not by quantum effects. End-to-end sensitivity (script 12) shows tha
 is amplified back by the read-out layers, so the mechanism is not simply "low gain"; only the original checkpoint
 (seed not recorded) has a clearly smaller input gradient, and it remains an unexplained single run.
 
-Earlier results (v1.0) are kept below for traceability; their interpretation is superseded by the table above.
+Earlier results (v1.0 and v1.1) are kept below for traceability; their interpretation is superseded by the table above.
 
-<details><summary>v1.0 results (quantum vs plain twins only)</summary>
+<details><summary>v1.0 and v1.1 results (quantum vs plain twins only)</summary>
 
 | Evaluation set | Quantum (original checkpoint) | Twins (5 seeds, mean +/- SD) | Difference [95% CI] |
 |---|---|---|---|

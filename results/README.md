@@ -12,7 +12,7 @@
 | gain_matched_twin/ | 13 | `training_log.txt` (printed output); `results.jsonl` | log yes; jsonl from `gtwin-results` |
 | gain_matched_attack_E500/ | 14 | E500 attacks of seeds 301-303 (`gtwin30*_*` npz), `results.jsonl`, `step12_summary.json` | add from `step12-results` |
 | real_lesions/ | 15 | `fig_f_data.npz`: the six lesions, clean/attacked probabilities and attacked dermoscopic images | yes |
-| summary/ | all v1.1 steps | `v1.1_summary.json`: every number reported in the v1.1 README, copied from the Kaggle printouts | yes |
+| summary/ | all v1.2 steps | `v1.2_summary.json`: every number reported in the v1.2 README, copied from the Kaggle printouts | yes |
 
 Model checkpoints (`*.pth`: twins, gain-matched twins, quantum seeds) are excluded from git by `.gitignore`.
 They are kept as Kaggle datasets (`twin-results`, `gtwin-results`, `qseeds-results`, model `quantum-arc-v3-best`)
