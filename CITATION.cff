@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code or results, please cite the archive and the associated paper."
-title: "Matched-twin and gain-matched audit of adversarial robustness in a quantum-classical skin-lesion classifier"
+title: "Adversarial Robustness of a Hybrid Quantum-Classical Dermoscopy Model Is Reproduced by a Gain-Matched Classical Layer"
 type: software
 version: "1.2"
 doi: 10.5281/zenodo.24444511
@@ -17,3 +17,7 @@ authors:
 repository-code: "https://github.com/aravindacv/quantum-twin-audit"
 license: MIT
 date-released: 2026-12-03
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24783839
+    description: "Version v1.2"

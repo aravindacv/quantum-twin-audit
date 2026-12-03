@@ -1,10 +1,10 @@
-# Matched-twin and gain-matched audit of adversarial robustness in a quantum-classical skin-lesion classifier
+# Adversarial Robustness of a Hybrid Quantum-Classical Dermoscopy Model Is Reproduced by a Gain-Matched Classical Layer
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24444511.svg)](https://doi.org/10.5281/zenodo.24444511)
 
 Code, protocol and results files for the Paper 2 study by C. V. Aravinda, Kiran Raja, Udaya Kumar Reddy K. R. and
 Arjun B. C. (manuscript in preparation; earlier working title *"Matched-Twin Adversarial Audit of a
-Quantum-Classical Skin Lesion Classifier"*).
+Quantum-Classical Skin Lesion Classifier"*, used for the v1.0 and v1.1 archives).
 
 ## What this repository contains
 
