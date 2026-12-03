@@ -1,0 +1,54 @@
+train lesions 4454 | val lesions 786
+seed 301 ep 1/15 loss 0.1357 val AUROC 0.6624 (first200 0.6562) best 0.6624 | 177s
+seed 301 ep 2/15 loss 0.0665 val AUROC 0.7296 (first200 0.6647) best 0.7296 | 50s
+seed 301 ep 3/15 loss 0.0608 val AUROC 0.7646 (first200 0.7854) best 0.7646 | 51s
+seed 301 ep 4/15 loss 0.0585 val AUROC 0.7602 (first200 0.7491) best 0.7646 | 51s
+seed 301 ep 5/15 loss 0.0575 val AUROC 0.7639 (first200 0.7513) best 0.7646 | 51s
+seed 301 ep 6/15 loss 0.0562 val AUROC 0.7792 (first200 0.7637) best 0.7792 | 51s
+seed 301 ep 7/15 loss 0.0558 val AUROC 0.7728 (first200 0.7880) best 0.7792 | 51s
+seed 301 ep 8/15 loss 0.0547 val AUROC 0.7707 (first200 0.7699) best 0.7792 | 51s
+seed 301 ep 9/15 loss 0.0537 val AUROC 0.7831 (first200 0.7673) best 0.7831 | 51s
+seed 301 ep 10/15 loss 0.0529 val AUROC 0.7953 (first200 0.7760) best 0.7953 | 52s
+seed 301 ep 11/15 loss 0.0518 val AUROC 0.7874 (first200 0.7627) best 0.7953 | 52s
+seed 301 ep 12/15 loss 0.0515 val AUROC 0.7872 (first200 0.7731) best 0.7953 | 52s
+seed 301 ep 13/15 loss 0.0510 val AUROC 0.7885 (first200 0.7671) best 0.7953 | 52s
+seed 301 ep 14/15 loss 0.0509 val AUROC 0.7935 (first200 0.7674) best 0.7953 | 52s
+seed 301 ep 15/15 loss 0.0503 val AUROC 0.7936 (first200 0.7686) best 0.7953 | 52s
+seed 301 finished | best val AUROC 0.7953 | core output spread on 96 val lesions 0.0484 (target ~0.026)
+seed 302 ep 1/15 loss 0.1325 val AUROC 0.6471 (first200 0.6450) best 0.6471 | 52s
+seed 302 ep 2/15 loss 0.0657 val AUROC 0.7203 (first200 0.7105) best 0.7203 | 51s
+seed 302 ep 3/15 loss 0.0606 val AUROC 0.7423 (first200 0.7432) best 0.7423 | 52s
+seed 302 ep 4/15 loss 0.0586 val AUROC 0.7840 (first200 0.7613) best 0.7840 | 52s
+seed 302 ep 5/15 loss 0.0573 val AUROC 0.7772 (first200 0.7440) best 0.7840 | 51s
+seed 302 ep 6/15 loss 0.0559 val AUROC 0.7825 (first200 0.7345) best 0.7840 | 52s
+seed 302 ep 7/15 loss 0.0550 val AUROC 0.7897 (first200 0.7536) best 0.7897 | 51s
+seed 302 ep 8/15 loss 0.0545 val AUROC 0.7791 (first200 0.7306) best 0.7897 | 52s
+seed 302 ep 9/15 loss 0.0534 val AUROC 0.7796 (first200 0.7481) best 0.7897 | 51s
+seed 302 ep 10/15 loss 0.0524 val AUROC 0.7808 (first200 0.7634) best 0.7897 | 52s
+seed 302 ep 11/15 loss 0.0520 val AUROC 0.7923 (first200 0.7751) best 0.7923 | 51s
+seed 302 ep 12/15 loss 0.0516 val AUROC 0.7902 (first200 0.7762) best 0.7923 | 51s
+seed 302 ep 13/15 loss 0.0505 val AUROC 0.7949 (first200 0.7789) best 0.7949 | 51s
+seed 302 ep 14/15 loss 0.0500 val AUROC 0.7970 (first200 0.7823) best 0.7970 | 49s
+seed 302 ep 15/15 loss 0.0501 val AUROC 0.7963 (first200 0.7842) best 0.7970 | 49s
+seed 302 finished | best val AUROC 0.7970 | core output spread on 96 val lesions 0.0528 (target ~0.026)
+seed 303 ep 1/15 loss 0.1384 val AUROC 0.6478 (first200 0.6227) best 0.6478 | 49s
+seed 303 ep 2/15 loss 0.0672 val AUROC 0.7493 (first200 0.7266) best 0.7493 | 49s
+seed 303 ep 3/15 loss 0.0609 val AUROC 0.7767 (first200 0.7278) best 0.7767 | 49s
+seed 303 ep 4/15 loss 0.0589 val AUROC 0.7944 (first200 0.7711) best 0.7944 | 49s
+seed 303 ep 5/15 loss 0.0569 val AUROC 0.7749 (first200 0.7397) best 0.7944 | 49s
+seed 303 ep 6/15 loss 0.0561 val AUROC 0.8034 (first200 0.7782) best 0.8034 | 49s
+seed 303 ep 7/15 loss 0.0544 val AUROC 0.7842 (first200 0.7248) best 0.8034 | 49s
+seed 303 ep 8/15 loss 0.0543 val AUROC 0.8033 (first200 0.7831) best 0.8034 | 49s
+seed 303 ep 9/15 loss 0.0532 val AUROC 0.8028 (first200 0.7840) best 0.8034 | 49s
+seed 303 ep 10/15 loss 0.0528 val AUROC 0.8118 (first200 0.7945) best 0.8118 | 49s
+seed 303 ep 11/15 loss 0.0522 val AUROC 0.7950 (first200 0.7685) best 0.8118 | 49s
+seed 303 ep 12/15 loss 0.0510 val AUROC 0.7933 (first200 0.7685) best 0.8118 | 48s
+seed 303 ep 13/15 loss 0.0508 val AUROC 0.8012 (first200 0.7848) best 0.8118 | 48s
+seed 303 ep 14/15 loss 0.0505 val AUROC 0.7978 (first200 0.7865) best 0.8118 | 48s
+seed 303 ep 15/15 loss 0.0501 val AUROC 0.7975 (first200 0.7840) best 0.8118 | 48s
+seed 303 finished | best val AUROC 0.8118 | core output spread on 96 val lesions 0.0489 (target ~0.026)
+
+==== GAIN-MATCHED TWIN SUMMARY: 3 seeds | best val AUROC mean 0.8014 sd 0.0091 | per-seed [0.7953, 0.797, 0.8118]
+core output spread per seed: [0.0484, 0.0528, 0.0489] | reference: plain twins 5 seeds best val AUROC from Step 3
+zip MB: 233.3 -> download /kaggle/working/gtwin_results.zip from Output, upload it as a Kaggle dataset named gtwin-results, paste me the path.
+minutes used: 40.4

@@ -1,43 +1,58 @@
-# Matched-twin adversarial audit of a quantum-classical skin-lesion classifier
+# Matched-twin and gain-matched audit of adversarial robustness in a quantum-classical skin-lesion classifier
 
-Code, protocol and results files for the manuscript
-*"Matched-Twin Adversarial Audit of a Quantum-Classical Skin Lesion Classifier:
-Lower Image-Perturbation Sensitivity in a Metadata-Dominated Model"*
-(C. V. Aravinda, Kiran Raja, Udaya Kumar Reddy K. R., Arjun B. C., Roheet Bhatnagar).
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24444511.svg)](https://doi.org/10.5281/zenodo.24444511)
+
+Code, protocol and results files for the Paper 2 study by C. V. Aravinda, Kiran Raja, Udaya Kumar Reddy K. R. and
+Arjun B. C. (manuscript in preparation; earlier working title *"Matched-Twin Adversarial Audit of a
+Quantum-Classical Skin Lesion Classifier"*).
 
 ## What this repository contains
 
 A dual-stream hybrid classifier for multimodal skin-lesion diagnosis (MILK10k: paired clinical and
-dermoscopic images + 7 MONET concept scores) whose 10-qubit circuit is compared with a **matched classical
-twin** (10->7->10 tanh core, 157 parameters vs 150 circuit weights; same encoders, ACRM, loss, optimiser,
-schedule). All models are attacked with one white-box PGD protocol and a decision rule fixed before the twin
-experiments.
+dermoscopic images + 7 MONET concept scores) whose 10-qubit circuit is compared with two classical controls that
+share everything else (encoders, bottleneck, ACRM, loss, optimiser, schedule, data split):
 
-Headline results (macro-AUROC drop under PGD, worse of BCE and margin losses, eps = 8/255):
+- a **plain classical twin**: 10->7->10 tanh core, 157 parameters vs 150 circuit weights;
+- a **gain-matched classical twin** (added in v1.1): the same tanh core multiplied by a fixed gain g = 0.1065,
+  chosen so that its output spread on real lesions approaches the circuit's.
+
+All models are attacked with one white-box PGD protocol (E500, eps = 8/255, worse of BCE and margin losses).
+
+## Main result (v1.1)
+
+| Family | Models | Mean AUROC drop, all classes | Mean drop, six well-populated classes | Clean AUROC (E500) |
+|---|---|---|---|---|
+| Plain classical twin | 5 (seeds 101-105) | 0.212 | 0.212 | 0.803-0.824 |
+| Gain-matched classical twin | 3 (seeds 301-303) | **0.131** | **0.142** | 0.788-0.808 |
+| Quantum circuit | 3 (original, 201, 202) | 0.113 | 0.136 | 0.789-0.818 |
+
+- Gain-matched vs plain twin: -0.081 [95% lesion-bootstrap CI -0.102, -0.062]; all three gain-matched drops are
+  below all five twin drops (exact permutation test over models, p = 1/56).
+- Quantum vs gain-matched: -0.018 [-0.035, -0.003], p = 0.35 (six classes: -0.006 [-0.017, +0.006], p = 0.50).
+- The gain-matched twins reproduce **82%** of the quantum-twin gap.
+
+**Interpretation.** The hybrid models are more robust than the plain twins, but a classical core with reduced
+output spread reproduces most of that robustness. The effect is explained by a bounded, low-output-spread
+bottleneck, not by quantum effects. End-to-end sensitivity (script 12) shows that the circuit's low output spread
+is amplified back by the read-out layers, so the mechanism is not simply "low gain"; only the original checkpoint
+(seed not recorded) has a clearly smaller input gradient, and it remains an unexplained single run.
+
+Earlier results (v1.0) are kept below for traceability; their interpretation is superseded by the table above.
+
+<details><summary>v1.0 results (quantum vs plain twins only)</summary>
 
 | Evaluation set | Quantum (original checkpoint) | Twins (5 seeds, mean +/- SD) | Difference [95% CI] |
 |---|---|---|---|
 | E200 (first 200 validation lesions) | 0.058 | 0.227 +/- 0.021 | -0.169 [-0.186, -0.114] |
 | E500 (stratified, 500 lesions) | 0.061 | 0.212 +/- 0.028 | -0.151 [-0.180, -0.126] |
 
-Two further quantum seeds (201, 202) trained afterwards with the twin recipe, E500, eps = 8/255:
+Extra quantum seeds: 201 drop 0.1248, 202 drop 0.1533. Stronger PGD (30 steps x 2 restarts) and a momentum attack
+change the drops of seeds 201 and 202 by less than 0.002 (`results/step10_attack_strength/summary.txt`).
+</details>
 
-| Model | Drop | Difference vs twin mean [95% CI] | Rule |
-|---|---|---|---|
-| Quantum (original) | 0.0609 | -0.1513 [-0.1801, -0.1263] | met |
-| Quantum 201 | 0.1248 | -0.0875 [-0.1091, -0.0670] | met |
-| Quantum 202 | 0.1533 | -0.0590 [-0.0788, -0.0393] | met (threshold 0.1557) |
-
-Mean quantum drop 0.1130 vs 0.2122 (difference -0.0992 [-0.1203, -0.0797]); every quantum drop is below every
-twin drop (exact permutation test over the 8 models, p = 1/56 = 0.018). The advantage is real but
-**seed-dependent** (28-71% smaller than the twin mean). Stronger PGD (30 steps x 2 restarts, 200 lesions) and a
-momentum attack (50 steps, 100 lesions) change the drops of seeds 201 and 202 by less than 0.002
-(`results/step10_attack_strength/summary.txt`).
-
-Important caveats (see the paper): all models draw most of their clean AUROC from the MONET metadata
-(about 0.77 of 0.80 with images blanked); the metadata channel is not attacked; only three quantum seeds were
-trained; the circuit weights move little in training, so it may act close to a fixed random layer; the circuit is
-simulated classically.
+Caveats: all models draw most of their clean AUROC from the MONET metadata (about 0.77 of 0.80 with images
+blanked) and the metadata channel is not attacked; three quantum and three gain-matched seeds; the gain match is
+partial (core output spread 0.048-0.053 vs the circuit's 0.026); circuits are simulated classically.
 
 ## Layout
 
@@ -53,6 +68,15 @@ scripts/                       one self-contained Kaggle cell per step, run in t
                                      state-vector simulator (checked against PennyLane to 8e-8)
   08_attack_extra_quantum_seeds.py   attacks the new seeds on E500 and re-tests against the twins (H2, permutation test)
   09_attack_strength_checks.py       stronger PGD and momentum-attack checks for the new seeds (CPU, about 3 h)
+  10_six_class_and_rare_class_analysis.py   six-class model-level test, per-class CIs, rare classes (CPU, 2 min)
+  11_mechanism_weight_drift_core_sensitivity.py  circuit/twin weight drift and core Jacobian (CPU, 3 min)
+  12_end_to_end_sensitivity.py       core, branch and input-gradient sensitivity on real lesions; derives g (CPU, 1 min)
+  13_train_gain_matched_twin.py      trains the gain-matched twin, seeds 301-303 (GPU T4, 40 min)
+  14_attack_gain_matched_twins_E500.py  attacks them on E500 and compares all three families (GPU T4, 25 min)
+  15_real_lesion_attack_figure.py    real-lesion figure: median model per family, random lesions (CPU, 5 min)
+  16_make_paper_figures.py           figures A-E from the reported numbers (local)
+  17_render_fig_f_from_npz.py        figure F from results/real_lesions/fig_f_data.npz (local)
+figures/                       figures A-F (PDF and PNG) and LaTeX figure blocks with captions
 results/                       result files produced by the scripts (see results/README.md)
 ```
 
@@ -80,5 +104,5 @@ Only derived results (scores, attacked-output arrays, metrics) are included.
 
 ## Licence and citation
 
-Code: MIT (see LICENSE). If you use this work, cite the paper (see CITATION.cff; add the archive DOI after
-the Zenodo release is created).
+Code: MIT (see LICENSE). If you use this work, cite the archive (concept DOI 10.5281/zenodo.24444511, which always
+resolves to the latest version) and the paper once published (see CITATION.cff).

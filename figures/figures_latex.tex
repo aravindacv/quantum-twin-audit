@@ -1,0 +1,42 @@
+%% Paper 2 figures - sn-jnl. Put the PDFs next to the .tex file.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{Fig_E_controlled_design.pdf}
+\caption{Controlled design. All three model families share the CNN encoders, the bottleneck (c2q), the read-out (q2c), the reasoning module, the data split and the training recipe. Only the 10$\rightarrow$10 core differs: the 10-qubit circuit (150 parameters), a parameter-matched tanh network (plain twin, 157 parameters) or the same tanh network multiplied by a fixed gain $g=0.1065$ (gain-matched twin), chosen so that its output spread on real lesions approaches the circuit's.}
+\label{fig:design}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{Fig_A_gain_matched_control.pdf}
+\caption{AUROC drop under PGD ($\varepsilon=8/255$, worse of BCE and margin losses) on the 500-lesion evaluation set, over (a) all 11 classes and (b) the six classes with at least 35 positives. Each marker is one trained model; bars are group means. Brackets give the difference of group means with a 95\% lesion-bootstrap interval, and $p$ is the exact one-sided permutation test with models as the unit. The gain-matched classical twins lose as little as the quantum models and clearly less than the plain twins; they reproduce 82\% of the quantum--twin gap. Q-orig is a single run whose seed was not recorded.}
+\label{fig:gaincontrol}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{Fig_B_mechanism_end_to_end.pdf}
+\caption{Where the circuit's low gain goes, measured on 96 real validation lesions. (a) The circuit's output varies about nine times less across lesions than the plain twin's core; the gain-matched twin's trained core lies in between. (b) The layers after the core (q2c and LayerNorm) amplify the circuit's small output, so the branch is about twice as sensitive to its bottleneck input as the twin's. (c) The resulting input-gradient size, which a first-order attack exploits, is similar for the two families apart from Q-orig.}
+\label{fig:mechanism}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{Fig_C_gradient_vs_drop.pdf}
+\caption{Input-gradient size against AUROC drop. Among the plain twins the gradient orders the drops exactly (dashed line). Seeds 201 and 202 lose less than twins with similar gradients; stronger and momentum-based PGD did not close this gap (Table~\ref{tab:strong}).}
+\label{fig:gradient}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{Fig_D_clean_vs_robust.pdf}
+\caption{Clean macro AUROC against AUROC drop on the 500-lesion set. The more robust gain-matched twins and quantum models have clean accuracy within about 0.02 of the plain twins.}
+\label{fig:cleanrobust}
+\end{figure}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{Fig_F_real_lesions_attack.pdf}
+\caption{The same attack on real lesions. Six lesions were drawn at random (seed 2026) from the 500-lesion evaluation set, one per class, and each was attacked separately against the median model of each family (plain twin T102, gain-matched twin G302, quantum Q201) with the protocol of Fig.~\ref{fig:gaincontrol} ($\varepsilon=8/255$). The attacked image is indistinguishable from the clean one. The perturbation maps (channel mean, black $=-8/255$, white $=+8/255$) follow the lesion border for all three families, so the attacker exploits the same image structure regardless of the core. Bars give the probability of the true diagnosis before (outline) and after (fill) the attack; the mean fall is 0.083 for the plain twin, 0.067 for the gain-matched twin and 0.066 for the quantum model. Three lesions (MEL, BKL, AKIEC) are misclassified by at least one model even before the attack. With six lesions the figure illustrates the effect; the statistics are in Fig.~\ref{fig:gaincontrol}.}
+\label{fig:reallesions}
+\end{figure*}

@@ -1,17 +1,19 @@
 cff-version: 1.2.0
-message: "If you use this code or results, please cite the associated paper."
-title: "Matched-Twin Adversarial Audit of a Quantum-Classical Skin Lesion Classifier"
+message: "If you use this code or results, please cite the archive and the associated paper."
+title: "Matched-twin and gain-matched audit of adversarial robustness in a quantum-classical skin-lesion classifier"
 type: software
+version: "1.1"
+doi: 10.5281/zenodo.24444511
 authors:
   - family-names: Aravinda
     given-names: C. V.
+    orcid: "https://orcid.org/0000-0003-4588-4105"
   - family-names: Raja
     given-names: Kiran
   - family-names: K. R.
     given-names: Udaya Kumar Reddy
   - family-names: B. C.
     given-names: Arjun
-  - family-names: Bhatnagar
-    given-names: Roheet
+repository-code: "https://github.com/aravindacv/quantum-twin-audit"
 license: MIT
-date-released: 2026-11-21
+date-released: 2026-12-03

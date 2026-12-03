@@ -1,0 +1,238 @@
+{
+ "description": "Paper 2 v1.1 additions: end-to-end sensitivity (Cell 3b), gain-matched classical twin (Step 11), its attack on E500 (Step 12), real-lesion figure (Step 13). Values copied from the Kaggle printouts.",
+ "attack_protocol": {
+  "set": "E500 (500 validation lesions)",
+  "eps": "8/255",
+  "pgd_steps": 20,
+  "restarts": 1,
+  "losses": [
+   "bce",
+   "margin"
+  ],
+  "reported": "worse of the two"
+ },
+ "step12_drop_all_classes": {
+  "Q-orig": 0.0609,
+  "Q201": 0.1248,
+  "Q202": 0.1533,
+  "T101": 0.245,
+  "T102": 0.2058,
+  "T103": 0.1739,
+  "T104": 0.2346,
+  "T105": 0.2018,
+  "G301": 0.1265,
+  "G302": 0.1276,
+  "G303": 0.1384
+ },
+ "step12_drop_six_classes": {
+  "Q-orig": 0.0833,
+  "Q201": 0.1515,
+  "Q202": 0.1728,
+  "T101": 0.2623,
+  "T102": 0.1986,
+  "T103": 0.1776,
+  "T104": 0.2294,
+  "T105": 0.1905,
+  "G301": 0.151,
+  "G302": 0.1403,
+  "G303": 0.1338
+ },
+ "step12_clean_auroc_E500": {
+  "Q-orig": 0.7886,
+  "Q201": 0.8181,
+  "Q202": 0.8062,
+  "T101": 0.8068,
+  "T102": 0.8027,
+  "T103": 0.8098,
+  "T104": 0.8243,
+  "T105": 0.8081,
+  "G301": 0.7875,
+  "G302": 0.7934,
+  "G303": 0.8082
+ },
+ "step12_comparisons": {
+  "G_minus_T_all": {
+   "diff": -0.0814,
+   "ci95": [
+    -0.102,
+    -0.0622
+   ],
+   "perm_p_lower": "1/56"
+  },
+  "G_minus_T_six": {
+   "diff": -0.07,
+   "ci95": [
+    -0.0791,
+    -0.0586
+   ],
+   "perm_p_lower": "1/56"
+  },
+  "Q_minus_G_all": {
+   "diff": -0.0178,
+   "ci95": [
+    -0.0348,
+    -0.0025
+   ],
+   "perm_p_lower": "7/20"
+  },
+  "Q_minus_G_six": {
+   "diff": -0.0059,
+   "ci95": [
+    -0.0172,
+    0.0055
+   ],
+   "perm_p_lower": "10/20"
+  },
+  "Q_minus_T_all": {
+   "diff": -0.0992,
+   "ci95": [
+    -0.1186,
+    -0.0784
+   ],
+   "perm_p_lower": "1/56"
+  },
+  "Q_minus_T_six": {
+   "diff": -0.0758,
+   "ci95": [
+    -0.0871,
+    -0.0643
+   ],
+   "perm_p_lower": "1/56"
+  },
+  "share_of_Q_T_gap_reproduced_by_G": 0.82
+ },
+ "step11_gain_matched_twin": {
+  "gain": 0.1065,
+  "seeds": [
+   301,
+   302,
+   303
+  ],
+  "best_val_auroc": [
+   0.7953,
+   0.797,
+   0.8118
+  ],
+  "core_output_std_96_val_lesions": [
+   0.0484,
+   0.0528,
+   0.0489
+  ],
+  "minutes_gpu_t4": 40.4
+ },
+ "cell3b_end_to_end_96_val_lesions": {
+  "columns": [
+   "q_std",
+   "core_out_std",
+   "core_J_fro",
+   "branch_h_std",
+   "branch_J_fro",
+   "branch_J_spec",
+   "grad_L1_median",
+   "eps8_times_L1"
+  ],
+  "Q-orig": [
+   0.338,
+   0.0231,
+   0.482,
+   0.42,
+   29.18,
+   28.58,
+   3.58,
+   0.112
+  ],
+  "Q201": [
+   0.282,
+   0.0233,
+   0.454,
+   0.423,
+   22.62,
+   21.32,
+   9.99,
+   0.314
+  ],
+  "Q202": [
+   0.196,
+   0.0309,
+   0.529,
+   0.411,
+   21.39,
+   20.38,
+   10.34,
+   0.324
+  ],
+  "T101": [
+   0.574,
+   0.2753,
+   0.762,
+   0.636,
+   10.68,
+   8.92,
+   13.63,
+   0.428
+  ],
+  "T102": [
+   0.537,
+   0.2545,
+   0.878,
+   0.642,
+   12.56,
+   9.91,
+   9.8,
+   0.307
+  ],
+  "T103": [
+   0.628,
+   0.257,
+   0.764,
+   0.637,
+   10.46,
+   8.41,
+   5.88,
+   0.184
+  ],
+  "T104": [
+   0.605,
+   0.2196,
+   0.776,
+   0.653,
+   13.28,
+   11.07,
+   12.42,
+   0.39
+  ],
+  "T105": [
+   0.506,
+   0.2042,
+   0.764,
+   0.554,
+   12.33,
+   10.39,
+   8.89,
+   0.279
+  ],
+  "gain_matched_g_on_output_spread": 0.1065,
+  "gain_matched_g_on_jacobian": 0.619
+ },
+ "step13_real_lesions": {
+  "seed": 2026,
+  "models": {
+   "plain": "T102",
+   "gain_matched": "G302",
+   "quantum": "Q201"
+  },
+  "mean_fall_P_true": {
+   "T102": 0.083,
+   "G302": 0.067,
+   "Q201": 0.066
+  }
+ },
+ "kaggle_datasets": [
+  "cvaravinda/gtwin-results (checkpoints, 233 MB, not in git)",
+  "cvaravinda/step12-results",
+  "cvaravinda/step6-results",
+  "cvaravinda/step9-results",
+  "cvaravinda/qseeds-results",
+  "cvaravinda/twin-results"
+ ]
+}
